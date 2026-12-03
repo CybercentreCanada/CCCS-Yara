@@ -133,7 +133,6 @@ def process_rule_file(
             continue
 
         if errors and enricher:
-            rule["metadata_kv"] = rule.get("original_kv", {}).copy()
             enricher.enrich_yara_rule(rule)
             rule, errors = validate_yara_rule(rule, **validator_kwargs)[0]
 
@@ -324,8 +323,8 @@ def execute_command(options):
 
             if result.get("proposed_changes"):
                 logger.warning(
-                    f"{COLOUR_WARNING}🔧 Proposed Changes for: {result['path']}:{result['rule_name']} "
-                    "based on enrichment"
+                    f"{COLOUR_WARNING}🔧 Proposed Changes for: {result['path']}:{result['start_line']} "
+                    f"({result['rule_name']}) based on enrichment{RESET}"
                 )
                 for change in result["proposed_changes"]:
                     action = change["action"]

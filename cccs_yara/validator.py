@@ -85,6 +85,8 @@ class RuleValidatorModel(BaseModel, extra="allow"):
                     pass
                 elif isinstance(data[key], list):
                     data[key] = set(data[key])
+                elif isinstance(data[key], str):
+                    data[key] = {x.strip() for x in data[key].split(',')}
                 else:
                     data[key] = {data[key]}
 
